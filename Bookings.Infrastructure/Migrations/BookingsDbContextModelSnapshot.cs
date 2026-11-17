@@ -48,6 +48,8 @@ namespace Bookings.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Status", "StartsAt");
+
                     b.ToTable("Bookings", (string)null);
                 });
 #pragma warning restore 612, 618

@@ -18,5 +18,7 @@ public class BookingConfiguration : IEntityTypeConfiguration<Booking>
                .HasConversion(
                 duration => (int)duration.TotalMinutes,    // C# → database
                 minutes => TimeSpan.FromMinutes(minutes));  // database → C#
+
+        builder.HasIndex(b => new { b.Status, b.StartsAt });
     }
 }
